@@ -12,8 +12,11 @@ const livros = require('./biblioteca');
 
 // Teste da Atividade 1
 console.log('--- Atividade 1: Livros de Ficção Científica (Função Tradicional) ---');
+const livrosDeFiccao = livros.filter(function(livro){
+    return livro.genero === ('Ficção Científica')
+});
 // const livrosDeFiccao = encontrarLivrosPorGenero('Ficção Científica');
-// console.log(livrosDeFiccao);
+console.log(livrosDeFiccao);
 
 
 // ------------------------------------------------------------------------
@@ -28,8 +31,9 @@ console.log('--- Atividade 1: Livros de Ficção Científica (Função Tradicion
 
 // Teste da Atividade 2
 console.log('\n--- Atividade 2: Livros de Distopia (Arrow Function) ---');
-// const livrosDeDistopia = encontrarLivrosPorGeneroArrow('Distopia');
-// console.log(livrosDeDistopia);
+
+const livrosDeDistopia = livros.filter(livro => livro.genero === ('Distopia'));
+console.log(livrosDeDistopia);
 
 
 // ------------------------------------------------------------------------
@@ -45,8 +49,8 @@ console.log('\n--- Atividade 2: Livros de Distopia (Arrow Function) ---');
 
 // Teste da Atividade 3
 console.log('\n--- Atividade 3: Lista de todos os títulos ---');
-// const todosOsTitulos = obterApenasTitulos();
-// console.log(todosOsTitulos);
+const todosOsTitulos = livros.map(livro => livro.titulo);
+console.log(todosOsTitulos);
 
 
 // ------------------------------------------------------------------------
@@ -64,8 +68,15 @@ console.log('\n--- Atividade 3: Lista de todos os títulos ---');
 
 // Teste da Atividade 4
 console.log('\n--- Atividade 4: Livros de J.R.R. Tolkien publicados após 1950 ---');
-// const livrosTolkienPos1950 = livrosDeAutorAposAno('J.R.R. Tolkien', 1950);
-// console.log(livrosTolkienPos1950);
+const livrosTolkienPos1950 = livros.filter(function(livro) {
+        return livro.autor === 'J.R.R. Tolkien';
+      })
+      .filter(function(livro) {
+        return livro.anoPublicacao > 1950;
+      });
+      console.log(livrosTolkienPos1950);
+
+//const livrosTolkienPos1950 = livrosDeAutorAposAno('J.R.R. Tolkien', 1950);
 
 
 
@@ -88,5 +99,7 @@ console.log('\n--- Atividade 4: Livros de J.R.R. Tolkien publicados após 1950 -
   
 // Teste da Atividade 5
 console.log('\n--- Atividade 5: Cartões de Apresentação dos Livros ---');
-// const cartoes = criarCartoesDeLivros();
-// console.log(cartoes);
+const cartoes = livros.map(function({ titulo, autor, anoPublicacao }) {
+    return `Título: ${titulo} | Autor: ${autor} | Ano: ${anoPublicacao}`;
+});
+console.log(cartoes);
